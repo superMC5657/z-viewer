@@ -4,6 +4,8 @@ node_modules/
 # build output
 dist/
 dist-ssr/
+.dev/
+test-results/
 
 # tauri
 src-tauri/target/

@@ -46,7 +46,7 @@
 pnpm install          # 安装前端依赖
 python scripts/gen-test-images.py  # （可选）生成 test-images/ 测试图库（需 Python）
 pnpm tauri dev        # 开发模式（前端热更新 + Rust 自动重编译）
-pnpm test             # 前端单测（vitest）
+pnpm check            # 前端门禁（类型检查 + vitest 单测）
 cargo test            # Rust 测试（在 src-tauri/ 下运行；默认构建需 cmake，见构建前提）
 ```
 
@@ -80,7 +80,7 @@ cargo test            # Rust 测试（在 src-tauri/ 下运行；默认构建需
 ```bash
 pnpm tauri build -- --no-bundle   # 仅产出可执行文件（快速验证）
 pnpm tauri build                  # 完整打包（Windows NSIS 安装包）
-pnpm build:linux                  # Linux 打包（deb + AppImage）
+APPIMAGE_EXTRACT_AND_RUN=1 pnpm tauri build --bundles deb,appimage # Linux 打包（deb + AppImage）
 ```
 
 **Linux 构建前提**（Ubuntu/Debian）：
