@@ -55,7 +55,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, ubuntu-22.04]
+        os: [windows-latest, ubuntu-22.04, macos-latest]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
@@ -94,7 +94,12 @@ jobs:
         with:
           workspaces: src-tauri
 
-      # 代码格式检查单平台运行即可，避免 Windows 重复执行
+      # libjxl vendored 构建需要 cmake
+      - name: Ensure cmake on macOS
+        if: runner.os == 'macOS'
+        run: command -v cmake >/dev/null 2>&1 || brew install cmake
+
+      # 代码格式检查单平台运行即可，避免 Windows/macOS 重复执行
       - name: Rust Format
         if: runner.os == 'Linux'
         run: cargo fmt --manifest-path src-tauri/Cargo.toml -- --check
