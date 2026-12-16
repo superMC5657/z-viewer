@@ -95,13 +95,13 @@ impl BrowseModel {
             .unwrap_or_else(std::sync::PoisonError::into_inner);
         let fi = d.folder_index;
         let mut out = Vec::new();
-        for i in (fi.saturating_sub(depth))..fi {
-            out.push(d.folders[i].path.clone());
+        for folder in d.folders.iter().take(fi).skip(fi.saturating_sub(depth)) {
+            out.push(folder.path.clone());
         }
         // 上界截断：防越界与空列表下溢
         let end = (fi + depth + 1).min(d.folders.len());
-        for i in (fi + 1)..end {
-            out.push(d.folders[i].path.clone());
+        for folder in d.folders.iter().take(end).skip(fi + 1) {
+            out.push(folder.path.clone());
         }
         out
     }
